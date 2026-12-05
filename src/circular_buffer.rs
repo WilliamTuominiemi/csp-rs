@@ -143,18 +143,19 @@ mod tests {
         assert_eq!(buffer.peek(), Some(7).as_ref());
     }
 
+    #[test]
     fn test_wrap_around() {
         let mut buffer: CircularBuffer<usize, 3> = CircularBuffer::new();
 
         let _ = buffer.push(7);
         let _ = buffer.push(5);
         let _ = buffer.push(8);
-        assert_eq!(buffer.pop(), Some(8));
+        assert_eq!(buffer.pop(), Some(7));
         assert_eq!(buffer.pop(), Some(5));
         let _ = buffer.push(6);
         let _ = buffer.push(9);
-        assert_eq!(buffer.pop(), Some(9));
+        assert_eq!(buffer.pop(), Some(8));
         assert_eq!(buffer.pop(), Some(6));
-        assert_eq!(buffer.pop(), Some(7));
+        assert_eq!(buffer.pop(), Some(9));
     }
 }
