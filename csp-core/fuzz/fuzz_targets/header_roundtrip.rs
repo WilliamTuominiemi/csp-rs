@@ -1,6 +1,6 @@
 #![no_main]
 
-use csp::header::Header;
+use csp_core::header::Header;
 use libfuzzer_sys::fuzz_target;
 
 const USED_BITS: u32 = 0xFFFF_FF0F;

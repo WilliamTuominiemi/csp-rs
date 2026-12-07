@@ -10,8 +10,12 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "0.4"
 
-[dependencies.csp]
+[dependencies.csp-core]
 path = ".."
+
+# Standalone workspace so it isn't picked up by the root workspace
+[workspace]
+members = ["."]
 
 [[bin]]
 name = "header_roundtrip"
