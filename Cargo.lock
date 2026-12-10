@@ -7,6 +7,13 @@ name = "csp-core"
 version = "0.1.0"
 
 [[package]]
+name = "eps"
+version = "0.1.0"
+dependencies = [
+ "csp-core",
+]
+
+[[package]]
 name = "obc"
 version = "0.1.0"
 dependencies = [

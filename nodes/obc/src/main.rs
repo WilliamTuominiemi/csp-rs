@@ -2,11 +2,13 @@ use std::{net::UdpSocket, thread, time::Duration};
 
 use csp_core::{header, pool, router};
 
+const ADDRESS: u8 = 1;
+
 fn main() -> std::io::Result<()> {
     let socket = UdpSocket::bind("127.0.0.1:9001")?;
     socket.set_nonblocking(true)?;
 
-    let my_address = 1;
+    let my_address = ADDRESS;
     let mut pool: pool::Pool<16, 256> = pool::Pool::new();
     let routing_table = router::RoutingTable::new();
     let mut router = router::Router::new(my_address, routing_table);

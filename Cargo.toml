@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 members = [
-    "csp-core", "nodes/obc",
+    "csp-core", "nodes/eps", "nodes/obc",
     # "nodes/eps",
     # "nodes/radio",
     # "nodes/ground-station",
